@@ -88,6 +88,8 @@ class WebFlowTest {
         MockHttpSession second = browser();
         mvc.perform(post("/manual-login").session(second).param("_csrf", token(second)).param("username", "demo-student").param("password", "demo-student-pass"))
                 .andExpect(redirectedUrl("/logoff-confirm"));
+        mvc.perform(get("/logoff-confirm").session(second)).andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Student is signed in")));
         mvc.perform(post("/logoff-confirm").session(second).param("_csrf", token(second)).param("choice", "no"))
                 .andExpect(redirectedUrl("/manual-login"));
         assertTrue(query.isFlaggedLoggedIn("1001"));
