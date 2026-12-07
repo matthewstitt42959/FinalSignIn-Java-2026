@@ -38,5 +38,5 @@ dependencies {
 tasks.named('test') {
     useJUnitPlatform()
     jvmArgs '-Djava.awt.headless=true'
-    testLogging { events 'failed'; exceptionFormat 'full' }
+    testLogging { events 'failed'; exceptionFormat 'full'; showStandardStreams = true }
 }
