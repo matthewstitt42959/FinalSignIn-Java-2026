@@ -1,0 +1,19 @@
+{
+  "users": [
+    { "uin": "0000", "fname": "Demo", "lname": "Admin",   "username": "demo-admin",   "password": "demo-admin-pass",   "email": "admin@example.com",   "access": 9 },
+    { "uin": "1001", "fname": "Sam",  "lname": "Student", "username": "demo-student", "password": "demo-student-pass", "email": "sam@example.com",     "access": 0 },
+    { "uin": "1002", "fname": "Riley","lname": "Rivera",  "username": "riley",        "password": "riley-demo-pass",   "email": "riley@example.com",   "access": 0 },
+    { "uin": "2001", "fname": "Jordan","lname": "Lee",    "username": "jordan.lee",   "password": "jordan-demo-pass",  "email": "jordan@example.com",  "access": 2 }
+  ],
+  "tutors": [
+    { "tutorNum": 1, "uin": "2001", "fname": "Jordan", "lname": "Lee", "username": "jordan.lee" }
+  ],
+  "courses": [
+    { "course": "MATH101", "description": "College Algebra", "time": "MWF 10:00", "fee": 0.0 },
+    { "course": "ENG102",  "description": "Composition II", "time": "TTh 13:00", "fee": 0.0 }
+  ],
+  "sessionActive": [],
+  "sessionLog": [],
+  "nextSessionId": 1,
+  "nextTutorNum": 2
+}
