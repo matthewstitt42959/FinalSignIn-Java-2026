@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Sign in')}"></head>
+<body>
+<main>
+  <h1 class="site-title">Learning Center Sign-In</h1>
+  <form class="card" th:action="@{/manual-login}" method="post">
+    <input type="hidden" name="_csrf" th:value="${csrfToken}">
+    <h2>Sign in</h2>
+    <div th:replace="~{fragments :: messages}"></div>
+    <label class="field"><span>Username</span><input name="username" autocomplete="username" required autofocus></label>
+    <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="primary" type="submit">Sign in</button>
+    <p class="muted">
+      <a th:href="@{/card-login}">Use a card swipe instead</a> &middot;
+      <a th:href="@{/register}">New student? Register</a>
+    </p>
+  </form>
+</main>
+</body>
+</html>

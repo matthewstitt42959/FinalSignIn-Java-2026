@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Welcome')}"></head>
+<body>
+<main>
+  <div class="top">
+    <h1 class="site-title">Learning Center Sign-In</h1>
+    <form th:action="@{/signout}" method="post">
+      <input type="hidden" name="_csrf" th:value="${csrfToken}">
+      <button type="submit">Sign out</button>
+    </form>
+  </div>
+  <form class="card" th:action="@{/selection}" method="post">
+    <input type="hidden" name="_csrf" th:value="${csrfToken}">
+    <h2>Welcome, <span th:text="${signedInName}">Student</span></h2>
+    <p class="muted">Select what you are here to do, then press Save.</p>
+    <div th:replace="~{fragments :: messages}"></div>
+    <label class="check"><input type="checkbox" name="internet" value="true" th:checked="${active.internet}"> Internet</label>
+    <label class="check"><input type="checkbox" name="printScan" value="true" th:checked="${active.printScan}"> Printing / Scanning</label>
+    <label class="check"><input type="checkbox" name="msOffice" value="true" th:checked="${active.msOffice}"> Word, Excel, Access, and PowerPoint</label>
+    <label class="check"><input type="checkbox" name="testing" value="true" th:checked="${active.testing}"> Testing</label>
+    <label class="check"><input type="checkbox" name="studying" value="true" th:checked="${active.studying}"> Studying</label>
+    <label class="field"><span>Select a tutor (optional)</span>
+      <select name="tutorNum">
+        <option value="">No tutor</option>
+        <option th:each="t : ${tutors}" th:value="${t.tutorNum}" th:text="${t.display()}"
+                th:selected="${active.tutor == t.fname + ' ' + t.lname}">1 Tutor Name</option>
+      </select>
+    </label>
+    <button class="primary" type="submit">Save</button>
+  </form>
+  <div class="card" th:if="${!courses.isEmpty()}">
+    <h2>Courses</h2>
+    <table>
+      <thead><tr><th>Course</th><th>Time</th><th>Fee</th></tr></thead>
+      <tbody>
+        <tr th:each="c : ${courses}">
+          <td><span th:text="${c.course}">MATH101</span> <small th:text="${c.description}"></small></td>
+          <td th:text="${c.time}"></td>
+          <td th:text="${#numbers.formatDecimal(c.fee, 1, 2)}">0.00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

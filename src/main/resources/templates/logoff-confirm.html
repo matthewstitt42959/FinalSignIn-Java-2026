@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Already signed in')}"></head>
+<body>
+<main>
+  <h1 class="site-title">Learning Center Sign-In</h1>
+  <form class="card" th:action="@{/logoff-confirm}" method="post">
+    <input type="hidden" name="_csrf" th:value="${csrfToken}">
+    <h2>Student is signed in</h2>
+    <p>This student already has an open session. Do you want to log it off?</p>
+    <div class="row">
+      <button class="primary" type="submit" name="choice" value="yes">Yes, log off</button>
+      <button type="submit" name="choice" value="no">No</button>
+    </div>
+  </form>
+</main>
+</body>
+</html>

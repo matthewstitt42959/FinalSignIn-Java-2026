@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin')}"></head>
+<body>
+<main>
+  <h1 class="site-title">Admin</h1>
+  <nav th:replace="~{fragments :: adminNav}"></nav>
+  <div th:replace="~{fragments :: messages}"></div>
+
+  <div class="card wide">
+    <h2>Signed in right now</h2>
+    <p class="muted" th:if="${active.isEmpty()}">Nobody is signed in.</p>
+    <div class="scroll" th:if="${!active.isEmpty()}">
+      <table>
+        <thead><tr><th>UIN</th><th>Since</th><th></th></tr></thead>
+        <tbody>
+          <tr th:each="a : ${active}">
+            <td th:text="${a.uin}"></td>
+            <td th:text="${a.logTimeIn}"></td>
+            <td>
+              <form class="inline" th:action="@{/admin/sign-out-student}" method="post">
+                <input type="hidden" name="_csrf" th:value="${csrfToken}">
+                <input type="hidden" name="uin" th:value="${a.uin}">
+                <button type="submit">Sign out</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <h2>Registered users</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Name</th><th>UIN</th><th>Username</th><th>E-mail</th><th>Role</th><th></th></tr></thead>
+        <tbody>
+          <tr th:each="u : ${users}">
+            <td th:text="${u.fname + ' ' + u.lname}"></td>
+            <td th:text="${u.uin}"></td>
+            <td th:text="${u.username}"></td>
+            <td th:text="${u.email}"></td>
+            <td th:text="${u.access == 9 ? 'Admin' : (u.access == 2 ? 'Tutor' : 'Student')}"></td>
+            <td>
+              <form class="inline" th:if="${u.uin != session.SESSION_UIN}" th:action="@{/admin/delete-user}" method="post"
+                    onsubmit="return confirm('Delete this user?');">
+                <input type="hidden" name="_csrf" th:value="${csrfToken}">
+                <input type="hidden" name="uin" th:value="${u.uin}">
+                <button class="danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>

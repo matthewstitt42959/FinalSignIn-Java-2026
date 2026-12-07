@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Usage log')}"></head>
+<body>
+<main>
+  <h1 class="site-title">Usage log</h1>
+  <nav th:replace="~{fragments :: adminNav}"></nav>
+  <div class="card wide">
+    <h2><span th:text="${start}"></span> to <span th:text="${end}"></span></h2>
+    <p class="muted"><span th:text="${rows.size()}">0</span> visit(s), <span th:text="${totalMinutes}">0</span> minute(s) in total.</p>
+    <p><a class="button" th:href="@{/admin/reports/pdf(type='sessions',start=${start},end=${end})}" target="_blank">Open PDF</a>
+       <a class="button" th:href="@{/admin/reports}">Change dates</a></p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>UIN</th><th>Date</th><th>In</th><th>Out</th><th>Minutes</th><th>Purpose</th><th>Tutor</th></tr></thead>
+        <tbody>
+          <tr th:each="r : ${rows}">
+            <td th:text="${r.uin}"></td><td th:text="${r.date}"></td><td th:text="${r.logTimeIn}"></td>
+            <td th:text="${r.logTimeOut}"></td><td th:text="${r.totalTime}"></td>
+            <td th:text="${r.purposes}"></td><td th:text="${r.tutor}"></td>
+          </tr>
+          <tr th:if="${rows.isEmpty()}"><td colspan="7">No visits in this range.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>

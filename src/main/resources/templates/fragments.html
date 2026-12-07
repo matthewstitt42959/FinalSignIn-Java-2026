@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' - Learning Center Sign-In'">Page</title>
+  <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<div th:fragment="messages">
+  <p class="ok" role="status" th:if="${message}" th:text="${message}"></p>
+  <p class="error" role="alert" th:if="${error}" th:text="${error}"></p>
+  <ul class="errors" role="alert" th:if="${errors}"><li th:each="e : ${errors}" th:text="${e}"></li></ul>
+</div>
+<nav class="admin-nav" th:fragment="adminNav">
+  <a class="button" th:href="@{/admin}">Admin home</a>
+  <a class="button" th:href="@{/admin/add-tutor}">Tutors</a>
+  <a class="button" th:href="@{/admin/add-course}">Courses</a>
+  <a class="button" th:href="@{/admin/reports}">Reports</a>
+  <form class="inline" th:action="@{/admin/logout}" method="post">
+    <input type="hidden" name="_csrf" th:value="${csrfToken}">
+    <button type="submit">Sign out</button>
+  </form>
+</nav>
+</body>
+</html>

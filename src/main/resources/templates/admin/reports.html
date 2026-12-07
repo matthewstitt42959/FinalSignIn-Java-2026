@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Reports')}"></head>
+<body>
+<main>
+  <h1 class="site-title">Reports</h1>
+  <nav th:replace="~{fragments :: adminNav}"></nav>
+  <div class="card">
+    <h2>Usage report</h2>
+    <div th:replace="~{fragments :: messages}"></div>
+    <form class="card" style="padding:0;border:0;max-width:none" method="get" target="_blank">
+      <input type="hidden" name="type" value="sessions">
+      <label class="field"><span>Start date</span><input type="date" name="start" th:value="${start}" required></label>
+      <label class="field"><span>End date</span><input type="date" name="end" th:value="${end}" required></label>
+      <div class="row">
+        <button class="primary" type="submit" formaction="/admin/reports/pdf">Open PDF</button>
+        <button type="submit" formaction="/admin/reports/log" formtarget="_self">View on screen</button>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Registered users report</h2>
+    <a class="button primary" th:href="@{/admin/reports/pdf(type='users')}" target="_blank">Open PDF</a>
+  </div>
+</main>
+</body>
+</html>

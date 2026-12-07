@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.finalsignin'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    jasperVersion = '7.0.6'
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.security:spring-security-crypto'
+
+    // Originally jasperreports-5.5.0.jar sitting in the project folder. Now it is a managed dependency.
+    implementation "net.sf.jasperreports:jasperreports:${jasperVersion}"
+    implementation "net.sf.jasperreports:jasperreports-pdf:${jasperVersion}"
+    implementation "net.sf.jasperreports:jasperreports-jdt:${jasperVersion}"
+    implementation "net.sf.jasperreports:jasperreports-fonts:${jasperVersion}"
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    jvmArgs '-Djava.awt.headless=true'
+    testLogging { events 'failed'; exceptionFormat 'full' }
+}

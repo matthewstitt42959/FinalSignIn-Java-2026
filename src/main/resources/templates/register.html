@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Register')}"></head>
+<body>
+<main>
+  <h1 class="site-title">Learning Center Sign-In</h1>
+  <form class="card" th:action="@{/register}" method="post">
+    <input type="hidden" name="_csrf" th:value="${csrfToken}">
+    <h2>Register</h2>
+    <div th:replace="~{fragments :: messages}"></div>
+    <label class="field"><span>UIN</span><input name="uin" inputmode="numeric" th:value="${form.uin}" required></label>
+    <label class="field"><span>First name</span><input name="fname" th:value="${form.fname}" required></label>
+    <label class="field"><span>Last name</span><input name="lname" th:value="${form.lname}" required></label>
+    <label class="field"><span>Username</span><input name="username" autocomplete="username" th:value="${form.username}" required></label>
+    <label class="field"><span>Password (8 or more characters)</span><input name="password" type="password" autocomplete="new-password" required></label>
+    <label class="field"><span>Confirm password</span><input name="confirmPassword" type="password" autocomplete="new-password" required></label>
+    <label class="field"><span>E-mail</span><input name="email" type="email" th:value="${form.email}" required></label>
+    <label class="field"><span>Confirm e-mail</span><input name="confirmEmail" type="email" th:value="${form.confirmEmail}" required></label>
+    <button class="primary" type="submit">Submit</button>
+    <p class="muted"><a th:href="@{/manual-login}">Cancel</a></p>
+  </form>
+</main>
+</body>
+</html>
