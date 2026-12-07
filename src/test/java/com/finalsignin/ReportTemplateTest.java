@@ -23,8 +23,16 @@ class ReportTemplateTest {
 
     @Test
     void templatesMatchTheJasperSchema() throws Exception {
-        Resource[] xsds = new PathMatchingResourcePatternResolver().getResources("classpath*:**/jasperreport.xsd");
-        assertFalse(xsds.length == 0, "jasperreport.xsd not found on the classpath");
+        Resource[] xsds = new PathMatchingResourcePatternResolver().getResources("classpath*:net/sf/jasperreports/engine/dtds/jasperreport.xsd");
+        if (xsds.length == 0) {
+            // list what the Jasper jar does contain, to find where the schema lives in this version
+            var src = net.sf.jasperreports.engine.JasperCompileManager.class.getProtectionDomain().getCodeSource().getLocation();
+            List<String> found = new ArrayList<>();
+            try (var jar = new java.util.jar.JarFile(new java.io.File(src.toURI()))) {
+                jar.stream().map(java.util.jar.JarEntry::getName).filter(n -> n.endsWith(".xsd") || n.endsWith(".dtd")).forEach(found::add);
+            }
+            assertFalse(true, "jasperreport.xsd not at the expected path. Schema files in " + src + ": " + found);
+        }
         Schema schema = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI).newSchema(xsds[0].getURL());
 
         List<String> problems = new ArrayList<>();
