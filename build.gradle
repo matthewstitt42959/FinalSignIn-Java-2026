@@ -17,7 +17,7 @@ repositories {
 }
 
 ext {
-    jasperVersion = '7.0.6'
+    jasperVersion = '6.21.5'
 }
 
 dependencies {
@@ -26,9 +26,9 @@ dependencies {
     implementation 'org.springframework.security:spring-security-crypto'
 
     // Originally jasperreports-5.5.0.jar sitting in the project folder. Now it is a managed dependency.
+    // 6.21.x is the last 6.x line and reads the same template style as the 2018 reports. (Version 7 changed the template format.)
     implementation "net.sf.jasperreports:jasperreports:${jasperVersion}"
-    implementation "net.sf.jasperreports:jasperreports-pdf:${jasperVersion}"
-    implementation "net.sf.jasperreports:jasperreports-jdt:${jasperVersion}"
+    implementation 'org.eclipse.jdt:ecj:3.37.0' // compiles the report expressions (understands Java 21)
     implementation "net.sf.jasperreports:jasperreports-fonts:${jasperVersion}"
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'

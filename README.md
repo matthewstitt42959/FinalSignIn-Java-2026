@@ -73,4 +73,4 @@ The packages and class names follow the original project. Each class has a comme
 ## Notes
 
 - Data changes are written to the JSON file right away. It is fine for one center on one machine, not for many servers.
-- Reports use JasperReports 7. The templates are in `src/main/resources/reports/`.
+- Reports use JasperReports 6.21.5 (the old project used 5.5). I tried 7.0.6 first, but it did not accept these templates, so the build stays on 6.x. The templates are in `src/main/resources/reports/`.
